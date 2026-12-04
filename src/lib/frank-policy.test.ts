@@ -251,7 +251,8 @@ describe("assessFrankRequest", () => {
     );
     assert.equal(sniffImageKind({ type: "image/webp", name: "shot.webp" }), "webp");
     assert.equal(sniffImageKind({ type: "", name: "shot.gif" }), "gif");
-    assert.equal(sniffImageKind({ type: "image/heic", name: "IMG_1.HEIC" }), "other");
+    assert.equal(sniffImageKind({ type: "image/heic", name: "IMG_1.HEIC" }), "heic");
+    assert.equal(sniffImageKind({ type: "image/tiff", name: "scan.tiff" }), "other");
   });
 
   it("sends image parts and keeps only the newest photos on the model call", () => {
