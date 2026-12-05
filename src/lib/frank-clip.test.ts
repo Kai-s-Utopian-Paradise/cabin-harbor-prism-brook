@@ -20,11 +20,13 @@ describe("clips", () => {
 
   it("rejects an oversized or endless clip", () => {
     assert.equal(clipSizeError(0), "empty");
-    assert.equal(clipSizeError(20 * 1024 * 1024 + 1), "large");
+    assert.equal(clipSizeError(250 * 1024 * 1024 + 1), "large");
+    assert.equal(clipSizeError(40 * 1024 * 1024), null);
     assert.equal(clipSizeError(1000), null);
     assert.equal(clipDurationError(Number.NaN), "unread");
     assert.equal(clipDurationError(Number.POSITIVE_INFINITY), "unread");
-    assert.equal(clipDurationError(10.2), "long");
+    assert.equal(clipDurationError(181), "long");
+    assert.equal(clipDurationError(179.9), null);
     assert.equal(clipDurationError(9.9), null);
   });
 
@@ -35,7 +37,11 @@ describe("clips", () => {
     assert.ok(times[3]! < 8);
     assert.ok(times[1]! > times[0]!);
     assert.deepEqual(frameSampleTimes(0, 4), []);
-    assert.deepEqual(frameSampleTimes(12, 4), []);
+    assert.deepEqual(frameSampleTimes(200, 4), []);
+    const long = frameSampleTimes(170, CLIP_FRAME_COUNT);
+    assert.equal(long.length, 4);
+    assert.ok(long[0]! > 0 && long[0]! <= 0.5);
+    assert.ok(long[3]! < 170);
   });
 
   it("tells the model the stills are one clip", () => {

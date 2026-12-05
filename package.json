@@ -1,8 +1,7 @@
 {
   "name": "app-builder-workspace",
   "author": {
-    "name": "EmperorKaiDaGodKing",
-    "email": "kiddfcknfame@gmail.com"
+    "name": "EmperorKaiDaGodKing"
   },
   "private": true,
   "sideEffects": false,

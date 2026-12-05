@@ -43,9 +43,9 @@ Replies stream from `POST /api/frank`. Output is capped (`max_tokens` 450) so a 
 
 ## Photos
 
-A message can include up to four photos: jpg, png, webp, or gif, from the photo picker, a drop, or a paste. Large stills are resized on the device (long edge 1600px, jpeg) before they are kept. Each photo has to stay under about 1.4 million characters of data URL. A gif under 900KB stays animated in the thread. Anything over the cap shows an error and is not sent.
+A message can include up to four photos: jpg, png, webp, gif, or heic (iPhone), from the photo picker, a drop, or a paste. Large stills are resized on the device (long edge 1600px, jpeg) before they are kept. Each photo has to stay under about 1.4 million characters of data URL. A gif under 900KB stays animated in the thread. Anything over the cap shows an error and is not sent.
 
-Frank sees the photo. The request uses xAI chat-completions image parts (`image_url` with a base64 data URL, `detail: auto`). xAI documents jpeg and png only, so a webp or gif is turned into a jpeg still on the device before that call. The animated gif in the thread is unchanged.
+Frank sees the photo. The request uses xAI chat-completions image parts (`image_url` with a base64 data URL, `detail: auto`). xAI documents jpeg and png only, so a webp, gif, or heic is turned into a jpeg still on the device before that call. The animated gif in the thread is unchanged.
 
 Image input was checked against [docs.x.ai](https://docs.x.ai) on 2026-10-29. These chat model ids accept images:
 
@@ -62,7 +62,7 @@ Photos are not written on the server and are not logged. They live in the same o
 
 ## Clips
 
-A message can include one short video: mp4, webm, or mov, up to 10 seconds and 20 MB. The clip is not uploaded and is not kept. The browser takes up to four stills and sends those through the same photo path, so Frank sees the clip as frames. The stills stay in the on-device thread with the photos.
+A message can include one video: mp4, webm, or mov, up to 3 minutes and 250 MB. The clip is not uploaded and is not kept. The browser takes up to four stills and sends those through the same photo path, so Frank sees the clip as frames. The stills stay in the on-device thread with the photos.
 
 Chat models on xAI accept images, not a video file, in the reply request. The stills are the way a clip reaches Frank.
 
